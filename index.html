@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>My AI App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: auto; padding: 20px; }
+    textarea { width: 100%; height: 120px; }
+    #output { white-space: pre-wrap; border: 1px solid #ccc; padding: 10px; min-height: 100px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>AI Chat</h1>
+  <textarea id="prompt">Hello! Tell me a short story about a robot.</textarea><br/>
+  <button onclick="send()">Send</button>
+  <div id="output">—</div>
+
+  <script>
+    async function send() {
+      const prompt = document.getElementById('prompt').value;
+      document.getElementById('output').innerText = "Thinking...";
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json();
+        document.getElementById('output').innerText = data.reply;
+      } catch (err) {
+        document.getElementById('output').innerText = "Error: " + err;
+      }
+    }
+  </script>
+</body>
+</html>
